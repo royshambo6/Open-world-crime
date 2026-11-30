@@ -19,7 +19,8 @@ jobs:
       - name: Add Capacitor Android
         run: |
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
-          npx cap init "Suncoast Sandbox" "com.suncoast.sandbox" --web-dir=dist
+          rm -f capacitor.config.ts capacitor.config.js capacitor.config.json
+          echo '{"appId":"com.suncoast.sandbox","appName":"Suncoast Sandbox","webDir":"dist"}' > capacitor.config.json
           npx cap add android
           npx cap sync android
       - name: Setup Java & Compile APK
