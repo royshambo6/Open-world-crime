@@ -1,0 +1,6 @@
+{
+  "name": "Suncoast Sandbox",
+  "description": "A lightweight 3D open-world browser game built with Three.js featuring on-foot combat, human-like NPC self-defense AI, and drivable bicycles, motorcycles, cars, planes, and helicopters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
