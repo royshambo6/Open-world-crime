@@ -14,11 +14,11 @@ jobs:
           node-version: 20
       - name: Install dependencies & build web app
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run build
       - name: Add Capacitor Android
         run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
           npx cap init "Suncoast Sandbox" "com.suncoast.sandbox" --web-dir=dist
           npx cap add android
           npx cap sync android
@@ -37,4 +37,3 @@ jobs:
         with:
           name: Suncoast-Sandbox-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          
