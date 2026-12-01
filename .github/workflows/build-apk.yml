@@ -1,4 +1,4 @@
-name: Build Suncoast Sandbox APK
+name: Build SHAMBO'S TEST GAME APK
 on:
   workflow_dispatch:
   push:
@@ -29,7 +29,7 @@ jobs:
         run: |
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
           rm -rf android capacitor.config.ts capacitor.config.js capacitor.config.json
-          echo '{"appId":"com.suncoast.sandbox","appName":"Suncoast Sandbox","webDir":"dist"}' > capacitor.config.json
+          echo "{\"appId\":\"com.shambo.testgame\",\"appName\":\"SHAMBO'S TEST GAME\",\"webDir\":\"dist\"}" > capacitor.config.json
           npx cap add android
           npx cap sync android
 
@@ -53,9 +53,10 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
+          mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Shambos-Test-Game.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Suncoast-Sandbox-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Shambos-Test-Game-APK
+          path: android/app/build/outputs/apk/debug/Shambos-Test-Game.apk
